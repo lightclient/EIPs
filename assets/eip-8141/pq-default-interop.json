@@ -1,0 +1,42 @@
+{
+  "license": "CC0-1.0",
+  "format": "Each input runs separately against each initial state, with EIP-8151 active. Both accounts start funded, the owner at ownerNonce and the relayer at nonce zero. Both type-0x04 transactions send one wei to the owner and must succeed even if their chain-ID-zero authorization tuple is skipped.",
+  "chainId": "0x539",
+  "owner": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+  "ownerNonce": "0x7",
+  "relayer": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+  "initialBalancePerAccount": "0xde0b6b3a7640000",
+  "legacyTransaction": "0xf8620702830111709422222222222222222222222222222222222222220180820a96a092a84d891d029335337884f13d755e6496dc76ccd19aa5533f4859043229e429a005d60e5832ff0a0517738796f998c46f0e52b133f281fba025507dd881b9f493",
+  "setDelegateTransaction": "0x04f8c3820539800102830186a0947e5f4552091a69125d5dfcb7b8c2659029395bdf0180c0f85cf85a809433333333333333333333333333333333333333330780a0441b87de79c46eca65e69d2d4127ed6cf7afb065982628b0aef5a45880e1e798a01a5edafbee7e9af104a3403c6efc20ec141449ddc1dd858cdb0a4b7c8da5e25601a062dc6a2466fc28383d1caeae1114215d4d8062418177253c8f7df652e1a5600aa063f6406ed267e2aeaba8c397be09e1fa453ff5f184ef15e6ab18a978f76df3d8",
+  "clearDelegateTransaction": "0x04f8c3820539800102830186a0947e5f4552091a69125d5dfcb7b8c2659029395bdf0180c0f85cf85a809400000000000000000000000000000000000000000780a054f6b97e851245c6f5c9c4cf8c87adba14d397b701c2f25af2e55d53a1114553a06f5e2584197180769f175f8f4f02812de3b4ab4e3d7aaad4f5d01efde626d6f980a0be0e12d0ad9f99fbb445600556c769e9266b847df09aaeed9dabff722e0e075fa02efd9b20dde38aa4fe69d24610c0c4a9b1fd30ade539d6e1672971f1c1e89a41",
+  "ecRecoverInput": "0x31dac896b1aae7d35470a76706c2efae0bc9250b7e1d08a471deea104c99400f000000000000000000000000000000000000000000000000000000000000001ba1caa664d3a44225bbed44eec154e86401bad5bbe3c3c7581088e7f370b899c60ecfbbe31305e5acde155f352585c6692c8da6d2ea5e9482b7e68170361134d9",
+  "cases": [
+    {
+      "name": "empty",
+      "initialCode": "0x",
+      "legacyAccepted": true,
+      "ecRecoverOutput": "0x0000000000000000000000007e5f4552091a69125d5dfcb7b8c2659029395bdf",
+      "codeAfterSet": "0xef01003333333333333333333333333333333333333333",
+      "codeAfterClear": "0x",
+      "nonceAfterEitherAuthorization": "0x8"
+    },
+    {
+      "name": "7702-delegated",
+      "initialCode": "0xef01002222222222222222222222222222222222222222",
+      "legacyAccepted": true,
+      "ecRecoverOutput": "0x0000000000000000000000007e5f4552091a69125d5dfcb7b8c2659029395bdf",
+      "codeAfterSet": "0xef01003333333333333333333333333333333333333333",
+      "codeAfterClear": "0x",
+      "nonceAfterEitherAuthorization": "0x8"
+    },
+    {
+      "name": "pq-default",
+      "initialCode": "0xef030142373111fcbe2e1a0af05ad37c21abe24e3cc73aec0799bb5ce54f6b543bad58",
+      "legacyAccepted": false,
+      "ecRecoverOutput": "0x",
+      "codeAfterSet": "0xef030142373111fcbe2e1a0af05ad37c21abe24e3cc73aec0799bb5ce54f6b543bad58",
+      "codeAfterClear": "0xef030142373111fcbe2e1a0af05ad37c21abe24e3cc73aec0799bb5ce54f6b543bad58",
+      "nonceAfterEitherAuthorization": "0x7"
+    }
+  ]
+}
